@@ -24,7 +24,7 @@ const Weather: FunctionComponent = () => {
       setQuery('');
       setWeather({ ...weather, loading: true });
       const url = 'https://api.openweathermap.org/data/2.5/weather';
-      const appid = 'f00c38e0279b7bc85480c3fe775d518c';
+      const appid = process.env.REACT_APP_OPENWEATHER_KEY;
       //console.log('Enter');
       const params = {
         q: query,
