@@ -85,3 +85,13 @@ h2 {
   font-size: 30px;
   margin-top: auto;
 }
+
+/* Failed weather request; the form's validation message keeps .error-message alone */
+.request-error {
+  margin-top: 2rem;
+}
+
+/* Loading spinner */
+.loader {
+  margin-top: 2rem;
+}

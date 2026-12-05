@@ -7,12 +7,8 @@ type ErrorMessageProps = {
 };
 
 export const ErrorMessage: FunctionComponent<ErrorMessageProps> = ({ message }) => (
-  <>
-    <br />
-    <br />
-    <span className="error-message">
-      <FontAwesomeIcon icon={faFrown} />
-      <span style={{ fontSize: '20px' }}> {message}</span>
-    </span>
-  </>
+  <span className="error-message request-error">
+    <FontAwesomeIcon icon={faFrown} />
+    <span style={{ fontSize: '20px' }}> {message}</span>
+  </span>
 );
