@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import citiesSlice from '../features/weather/citiesSlice';
-import { weatherApi } from '../features/weather/api/weatherApi';
+import citiesSlice from '../features/weather/cities-slice';
+import { weatherApi } from '../features/weather/api/weather-api';
 
 export const store = configureStore({
   reducer: {

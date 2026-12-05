@@ -1,7 +1,7 @@
 import React from 'react';
 import logo from './logo.svg';
-import './App.css';
-import Weather from './features/weather/components/Weather';
+import './app.css';
+import Weather from './features/weather/components/weather';
 
 function App() {
   return (

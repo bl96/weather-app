@@ -1,5 +1,5 @@
-import { CityWeatherProps } from '../types/CityWeather';
-import { WeatherResponse } from '../api/WeatherResponse';
+import { CityWeatherProps } from '../types/city-weather';
+import { WeatherResponse } from '../api/weather-response';
 
 export const toCityWeather = (response: WeatherResponse): CityWeatherProps => ({
   name: response.name,

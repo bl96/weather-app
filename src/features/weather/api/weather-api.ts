@@ -1,7 +1,7 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { CityWeatherProps } from '../types/CityWeather';
-import { WeatherResponse } from './WeatherResponse';
-import { toCityWeather } from '../utils/weatherMapper';
+import { CityWeatherProps } from '../types/city-weather';
+import { WeatherResponse } from './weather-response';
+import { toCityWeather } from '../utils/weather-mapper';
 
 export const weatherApi = createApi({
   reducerPath: 'weatherApi',

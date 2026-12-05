@@ -4,8 +4,8 @@ import { InfinitySpin } from 'react-loader-spinner';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFrown } from '@fortawesome/free-solid-svg-icons';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
-import { citiesSearched, selectCities } from '../citiesSlice';
-import { useGetCityWeatherQuery } from '../api/weatherApi';
+import { citiesSearched, selectCities } from '../cities-slice';
+import { useGetCityWeatherQuery } from '../api/weather-api';
 import { toDate } from '../utils/tools';
 
 const Weather: FunctionComponent = () => {
