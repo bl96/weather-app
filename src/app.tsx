@@ -1,5 +1,4 @@
 import React from 'react';
-import logo from './logo.svg';
 import './app.css';
 import Weather from './features/weather/components/weather';
 
