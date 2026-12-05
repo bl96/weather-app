@@ -1,51 +1,60 @@
-## React Weather project to test your abilities
+# Weather App
 
-Podla toho ci vypracovavate toto zadanie na pohovore, alebo doma, vypracujte todo-on-site.md alebo todo-home.md.
+Current weather for one or more comma-separated cities (OpenWeatherMap API). Home variant of the assignment —
+see `todo-home.md`.
 
------
+## Run
 
-Depending on whether you are working on this task during an interview or at home, complete todo-on-site.md or todo-home.md.
+Add your OpenWeatherMap key to `.env`:
 
+```
+REACT_APP_OPENWEATHER_KEY=your-key
+```
 
-## Available Scripts
+Then `npm ci --ignore-scripts` and `npm start`.
 
-In the project directory, you can run:
+Tests: `npm test`
 
-### `npm start`
+## Assignment
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Multiple cities, comma-separated — trimmed, empty entries and duplicates dropped, input order kept.
+- `CityWeather` implemented — pure component, renders one city from props.
+- Redux Toolkit — state and the API call moved out of components; components get data via hooks and selectors.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Extras: React Hook Form + Zod form, API key in `.env`, unit tests, feature folder, dependency refresh (axios removed).
 
-### `npm test`
+## Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/app/                  store, typed hooks
+src/features/weather/
+  api/                    RTK Query endpoint, response type
+  components/             Weather, CityResult, CityWeather, Loader, ErrorMessage
+  hooks/                  useCitySearchForm
+  schemas/                Zod form schema, parseCities
+  types/                  CityWeather props
+  utils/                  response mapper, date formatting
+  cities-slice.ts         searched cities
+```
 
-### `npm run build`
+## Decisions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **RTK Query, one request per city** — independent loading/error per city; `Praha, xyzabc` shows Praha and
+  "not found" for xyzabc.
+- **Slice stores just the searched cities** — loading, errors and data live in RTK Query, per city.
+- **Zod for the form only** — the API response is the prepared plain type, no runtime validation.
+- **`fetchBaseQuery`** — no need for axios.
+- **Zod 3, `@hookform/resolvers` 5.0.1** — CRA pins TypeScript 4; Zod 4 needs TS 5.5+, resolvers ≥ 5.1.0 pull in
+  Zod 4 types that break `tsc` on TS 4.9.
+- **kebab-case file names** — one convention, no case-only mismatches between Windows/macOS and Linux/CI.
+  `setupTests.ts` keeps its name (required by CRA).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Notes
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **API key is public in the bundle** — CRA inlines `REACT_APP_*` values; `.env` only keeps it out of git.
+  Proper fix: a backend endpoint that holds the key, calls OpenWeatherMap and returns exactly the data the
+  frontend displays, so the frontend needs no transformation.
+- **CRA is deprecated** (Feb 2025) — `npm audit` findings are in its dev/build tooling only. Next step: Vite
+  (also unlocks TypeScript 5 and Zod 4).
+- **Tests cover logic only** (parsing, schema, mapper, slice). Next: component tests with React Testing Library
+  (type cities, submit, check results against a mocked API) and an E2E test with Playwright.
