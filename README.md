@@ -30,7 +30,7 @@ src/app/                  store, typed hooks
 src/features/weather/
   api/                    RTK Query endpoint, response type
   components/             Weather, CityResult, CityWeather, Loader, ErrorMessage
-  hooks/                  useCitySearchForm
+  hooks/                  useCitySearchForm, useCityWeather
   schemas/                Zod form schema, parseCities
   types/                  CityWeather props
   utils/                  response mapper, date formatting

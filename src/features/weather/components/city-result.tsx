@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react';
-import { useGetCityWeatherQuery } from '../api/weather-api';
+import { useCityWeather } from '../hooks/use-city-weather';
 import { CityWeather } from './city-weather';
 import { ErrorMessage } from './error-message';
 import { Loader } from './loader';
@@ -9,20 +9,15 @@ type CityResultProps = {
 };
 
 export const CityResult: FunctionComponent<CityResultProps> = ({ city }) => {
-  const { data, isFetching, error } = useGetCityWeatherQuery(city);
+  const { weather, isFetching, errorMessage } = useCityWeather(city);
 
   if (isFetching) {
     return <Loader />;
   }
 
-  if (error) {
-    const notFound = 'status' in error && error.status === 404;
-    return (
-      <ErrorMessage
-        message={notFound ? `Sorry, ${city} not found` : `Sorry, weather for ${city} could not be loaded`}
-      />
-    );
+  if (errorMessage) {
+    return <ErrorMessage message={errorMessage} />;
   }
 
-  return data ? <CityWeather {...data} /> : null;
+  return weather ? <CityWeather {...weather} /> : null;
 };
