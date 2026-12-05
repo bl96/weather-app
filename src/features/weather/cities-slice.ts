@@ -1,23 +1,15 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-type CitiesState = {
-  cities: string[];
-};
-
-const initialState: CitiesState = {
-  cities: [],
-};
+const initialState: string[] = [];
 
 const citiesSlice = createSlice({
   name: 'cities',
   initialState,
   reducers: {
-    citiesSearched(state, action: PayloadAction<string[]>) {
-      state.cities = action.payload;
-    },
+    citiesSearched: (_state, action: PayloadAction<string[]>) => action.payload,
   },
   selectors: {
-    selectCities: (state) => state.cities,
+    selectCities: (state) => state,
   },
 });
 
