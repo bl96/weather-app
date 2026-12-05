@@ -18,7 +18,7 @@ const Weather: FunctionComponent = () => {
           <input
             type="text"
             className="city-search"
-            placeholder="Search City.."
+            placeholder="Search cities, e.g. Praha, Wien"
             {...register('query')}
           />
         </div>
