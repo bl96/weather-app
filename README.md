@@ -44,10 +44,8 @@ src/features/weather/
 - **Slice stores just the searched cities** — loading, errors and data live in RTK Query, per city.
 - **Zod for the form only** — the API response is the prepared plain type, no runtime validation.
 - **`fetchBaseQuery`** — no need for axios.
-- **Zod 3, `@hookform/resolvers` 5.0.1** — CRA pins TypeScript 4; Zod 4 needs TS 5.5+, resolvers ≥ 5.1.0 pull in
-  Zod 4 types that break `tsc` on TS 4.9.
-- **kebab-case file names** — one convention, no case-only mismatches between Windows/macOS and Linux/CI.
-  `setupTests.ts` keeps its name (required by CRA).
+- **Zod 3, `@hookform/resolvers` 5.0.1** — newer versions need TypeScript 5; CRA pins TypeScript 4.
+- **kebab-case file names** — one convention, `setupTests.ts` keeps its name (CRA loads it by this exact name).
 
 ## Notes
 
