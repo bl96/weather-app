@@ -54,5 +54,6 @@ src/features/weather/
   frontend displays, so the frontend needs no transformation.
 - **CRA is deprecated** (Feb 2025) — `npm audit` findings are in its dev/build tooling only. Next step: Vite
   (also unlocks TypeScript 5 and Zod 4).
+- **Redux adds little in this app** — the same result works with React Hook Form and no Redux is required.
 - **Tests cover logic only** (parsing, schema, mapper, slice). Next: component tests with React Testing Library
   (type cities, submit, check results against a mocked API) and an E2E test with Playwright.
